@@ -2,11 +2,15 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    assignees:
+      - frauhottelmann
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
     directory: /
+    assignees:
+      - frauhottelmann
     schedule:
       interval: weekly
     ignore:
