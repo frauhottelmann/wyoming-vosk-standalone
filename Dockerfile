@@ -41,7 +41,9 @@ ARG WYOMING_VOSK_VERSION
 # only add findings to the vulnerability scan
 RUN python3 -m pip uninstall -y pip
 
+# Pull in Debian security fixes that are not in the base image yet
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
