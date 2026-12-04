@@ -27,7 +27,8 @@ RUN --mount=type=cache,target=/root/.cache/pip \
         "PyYAML>=6,<7" \
         "hassil==1.2.5" \
         "rapidfuzz==3.14.7" \
-    && pip check
+    && pip check \
+    && pip uninstall -y pip
 
 # -----------------------------------------------------------------------------
 # Runtime stage
@@ -35,6 +36,10 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 FROM python:3.15-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 
 ARG WYOMING_VOSK_VERSION
+
+# pip is not needed at runtime; its vendored libraries (urllib3, msgpack, ...)
+# only add findings to the vulnerability scan
+RUN python3 -m pip uninstall -y pip
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libatomic1 \
