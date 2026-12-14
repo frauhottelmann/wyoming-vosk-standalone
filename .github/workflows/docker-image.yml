@@ -62,6 +62,12 @@ jobs:
           exit 1
         fi
 
+    - name: Compute apt cache bust
+      id: cachebust
+      # Changes daily, so the "apt-get upgrade" layer is never reused from the
+      # GitHub Actions cache for longer than a day
+      run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
     - name: Set up QEMU
       uses: docker/setup-qemu-action@v4
 
@@ -75,6 +81,7 @@ jobs:
         platforms: linux/amd64
         load: true
         tags: wyoming-vosk-standalone:test
+        build-args: APT_CACHE_BUST=${{ steps.cachebust.outputs.date }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
 
@@ -146,6 +153,7 @@ jobs:
         tags: ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}
         annotations: ${{ steps.meta.outputs.annotations }}
+        build-args: APT_CACHE_BUST=${{ steps.cachebust.outputs.date }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
 

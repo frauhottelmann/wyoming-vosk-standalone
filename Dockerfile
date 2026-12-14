@@ -41,8 +41,12 @@ ARG WYOMING_VOSK_VERSION
 # only add findings to the vulnerability scan
 RUN python3 -m pip uninstall -y pip
 
-# Pull in Debian security fixes that are not in the base image yet
-RUN apt-get update \
+# Pull in Debian security fixes that are not in the base image yet.
+# CI passes the current date as APT_CACHE_BUST so this layer is rebuilt at
+# least daily instead of being reused from the build cache indefinitely.
+ARG APT_CACHE_BUST=none
+RUN echo "apt cache bust: ${APT_CACHE_BUST}" \
+    && apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends libatomic1 \
     && rm -rf /var/lib/apt/lists/*
