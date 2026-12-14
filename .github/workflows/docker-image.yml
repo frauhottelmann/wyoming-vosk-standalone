@@ -115,6 +115,9 @@ jobs:
     - name: Scan image for vulnerabilities
       uses: aquasecurity/trivy-action@v0.36.0
       with:
+        # The action pins an older Trivy release by default; always use the
+        # newest one so detection is up to date
+        version: latest
         image-ref: wyoming-vosk-standalone:test
         severity: CRITICAL,HIGH
         ignore-unfixed: true
